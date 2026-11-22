@@ -1,4 +1,4 @@
-# 🍜 10Minites Streetfood
+# 🍜 10Minutes Streetfood
 
 ### Discover the Best Food Spots Within a 10-Minute Walk!
 
