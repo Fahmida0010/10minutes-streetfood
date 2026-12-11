@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Eye, LocateFixed, Search, Shuffle, Users } from "lucide-react";
+import { Eye, LocateFixed, MapPin, Search, Shuffle, Users } from "lucide-react";
 import hero from "@/assets/hero-streetfood.jpg";
 import { useApp } from "@/lib/app-context";
 import { restaurantsQuery, displayName } from "@/lib/data";
@@ -26,11 +26,20 @@ export const Route = createFileRoute("/")({
 const CATS = ["all", "restaurant", "street_food", "hotel", "cafe"] as const;
 
 function Home() {
-  const { t, lang, location, hasRealLocation, locate, locating, favs } = useApp();
+  const { t, lang, location, hasRealLocation, locate, locating, favs, manualLocation, setManualLocation } = useApp();
   const { data } = useQuery(restaurantsQuery);
   const navigate = useNavigate();
   const [cat, setCat] = useState<(typeof CATS)[number]>("all");
   const [near, setNear] = useState(false);
+  const [picking, setPicking] = useState(false);
+  // Once we know where the visitor is, show only places within a 10 minute walk.
+  const nearSet = useRef(false);
+  useEffect(() => {
+    if (hasRealLocation && !nearSet.current) {
+      nearSet.current = true;
+      setNear(true);
+    }
+  }, [hasRealLocation]);
   const [openNow, setOpenNow] = useState(false);
   const [cheap, setCheap] = useState(false);
   const [halal, setHalal] = useState(false);
@@ -111,7 +120,7 @@ function Home() {
               <Shuffle /> {t("surprise")}
             </Button>
           </div>
-          <p className="mt-3 text-sm opacity-80">{hasRealLocation ? t("usingReal") : t("usingDefault")}</p>
+          <p className="mt-3 text-sm opacity-80">{manualLocation ? t("usingManual") : hasRealLocation ? t("usingReal") : t("usingDefault")}</p>
           {visitStats && (
             <div className="mt-4 flex flex-wrap gap-2">
               <p className="inline-flex items-center gap-2 rounded-full border border-ink-foreground/30 bg-ink/50 px-4 py-2 text-sm font-semibold">
@@ -182,8 +191,29 @@ function Home() {
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-4 px-3 py-4 sm:gap-6 sm:px-4 sm:py-6 lg:grid-cols-[1fr_1.1fr]">
-        <div className="min-w-0 lg:sticky lg:top-44 lg:h-[calc(100vh-12rem)]">
+        <div className="relative min-w-0 lg:sticky lg:top-44 lg:h-[calc(100vh-12rem)]">
+          <div className="absolute right-3 top-3 z-[500] flex flex-col items-end gap-2">
+            <Button size="sm" variant={picking ? "accent" : "outline"} className="rounded-full shadow-card" onClick={() => setPicking((v) => !v)}>
+              <MapPin /> {t("pickOnMap")}
+            </Button>
+            {manualLocation && (
+              <Button size="sm" variant="outline" className="rounded-full shadow-card" onClick={locate}>
+                <LocateFixed /> {t("backToGps")}
+              </Button>
+            )}
+          </div>
+          {picking && (
+            <p className="absolute bottom-3 left-1/2 z-[500] -translate-x-1/2 rounded-full bg-ink px-4 py-1.5 text-sm text-ink-foreground shadow-card">
+              {t("pickHint")}
+            </p>
+          )}
           <FoodMap
+            onMapClick={(lat, lng) => {
+              if (!picking) return;
+              setManualLocation([lat, lng]);
+              setPicking(false);
+              setNear(true);
+            }}
             className="h-72 w-full overflow-hidden rounded-2xl border shadow-card sm:h-80 sm:rounded-3xl lg:h-full"
             center={location}
             user={location}

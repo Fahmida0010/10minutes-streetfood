@@ -27,6 +27,7 @@ function AuthPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
+  const [role, setRole] = useState<"vendor" | "customer">("customer");
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -36,7 +37,7 @@ function AuthPage() {
     if (mode === "up") {
       const { error } = await supabase.auth.signUp({
         ...p.data,
-        options: { emailRedirectTo: `${window.location.origin}/dashboard` },
+        options: { emailRedirectTo: `${window.location.origin}/dashboard`, data: { role } },
       });
       setBusy(false);
       if (error) { toast.error(error.message); return; }
@@ -65,6 +66,22 @@ function AuthPage() {
       </Button>
       <div className="my-6 text-center text-sm text-muted-foreground">or</div>
       <form onSubmit={submit} className="space-y-3">
+        {mode === "up" && (
+          <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Account type">
+            {(["customer", "vendor"] as const).map((r) => (
+              <button
+                key={r}
+                type="button"
+                role="radio"
+                aria-checked={role === r}
+                onClick={() => setRole(r)}
+                className={`rounded-xl border px-3 py-2 text-sm font-semibold ${role === r ? "border-primary bg-primary text-primary-foreground" : "bg-card"}`}
+              >
+                {r === "customer" ? "Customer" : "Vendor (seller)"}
+              </button>
+            ))}
+          </div>
+        )}
         <Input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
         <Input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
         <Button type="submit" size="lg" className="w-full rounded-full" disabled={busy}>

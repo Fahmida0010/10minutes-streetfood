@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { House, LogOut, MapPinPlus, Menu, Store, X } from "lucide-react";
+import { House, LayoutDashboard, LogOut, MapPinPlus, Menu, Moon, Sun, X } from "lucide-react";
 import { useApp } from "@/lib/app-context";
 import { useAuth } from "@/lib/use-auth";
 import { supabase } from "@/integrations/supabase/client";
@@ -9,7 +9,7 @@ import { InstallButton } from "@/components/InstallButton";
 import logoFoodCart from "@/assets/logo-foodcart.png";
 
 export function SiteHeader() {
-  const { lang, setLang, t } = useApp();
+  const { lang, setLang, t, theme, toggleTheme } = useApp();
   const { user } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
@@ -32,6 +32,17 @@ export function SiteHeader() {
           </Link>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              className="shrink-0 rounded-full"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? t("lightMode") : t("darkMode")}
+              title={theme === "dark" ? t("lightMode") : t("darkMode")}
+            >
+              {theme === "dark" ? <Sun /> : <Moon />}
+            </Button>
             <div className="flex rounded-full border bg-card p-0.5 text-sm" aria-label="Language">
               {(["en", "bn"] as const).map((l) => (
                 <button
@@ -78,11 +89,11 @@ export function SiteHeader() {
                 variant="outline"
                 size="icon"
                 className="shrink-0 rounded-full lg:w-auto lg:px-4"
-                aria-label={user ? t("myPlaces") : t("forOwners")}
-                title={user ? t("myPlaces") : t("forOwners")}
+                aria-label={user ? t("dashboard") : t("forOwners")}
+                title={user ? t("dashboard") : t("forOwners")}
               >
-                <Link to="/dashboard" aria-label={user ? t("myPlaces") : t("forOwners")}>
-                  <Store /> <span className="hidden lg:inline">{user ? t("myPlaces") : t("forOwners")}</span>
+                <Link to="/dashboard" aria-label={user ? t("dashboard") : t("forOwners")}>
+                  <LayoutDashboard /> <span className="hidden lg:inline">{user ? t("dashboard") : t("forOwners")}</span>
                 </Link>
               </Button>
               <InstallButton />
@@ -135,8 +146,8 @@ export function SiteHeader() {
             </Button>
             <Button asChild variant="outline" className="col-span-2 min-w-0 justify-center">
               <Link to="/dashboard" onClick={closeMenu}>
-                <Store className="shrink-0" />
-                <span className="truncate">{user ? t("myPlaces") : t("forOwners")}</span>
+                <LayoutDashboard className="shrink-0" />
+                <span className="truncate">{user ? t("dashboard") : t("forOwners")}</span>
               </Link>
             </Button>
             <InstallButton mode="row" className="col-span-2" />
