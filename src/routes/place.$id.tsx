@@ -29,9 +29,9 @@ import { Textarea } from "@/components/ui/textarea";
 export const Route = createFileRoute("/place/$id")({
   head: () => ({
     meta: [
-      { title: "Place details — 10MinitesStreetfood" },
+      { title: "Place details — 10MinutesStreetfood" },
       { name: "description", content: "Menu with prices, opening hours, walking route and reviews." },
-      { property: "og:title", content: "Place details — 10MinitesStreetfood" },
+      { property: "og:title", content: "Place details — 10MinutesStreetfood" },
       { property: "og:description", content: "Menu with prices, opening hours, walking route and reviews." },
     ],
   }),

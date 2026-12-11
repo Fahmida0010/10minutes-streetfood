@@ -11,7 +11,7 @@ export function SiteFooter() {
         <Link to="/" className="flex items-center gap-3">
           <img
             src={logoFoodCart}
-            alt="10MinitesStreetfood"
+            alt="10MinutesStreetfood"
             className="h-16 w-16 drop-shadow-md"
             width={64}
             height={64}
@@ -42,7 +42,7 @@ export function SiteFooter() {
             <Github aria-hidden="true" size={22} />
           </a>
         </nav>
-        <p className="text-xs opacity-60">© {new Date().getFullYear()} 10MinitesStreetfood</p>
+        <p className="text-xs opacity-60">© {new Date().getFullYear()} 10MinutesStreetfood</p>
       </div>
     </footer>
   );

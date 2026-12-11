@@ -10,9 +10,9 @@ import { Input } from "@/components/ui/input";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign in — 10MinitesStreetfood" },
+      { title: "Sign in — 10MinutesStreetfood" },
       { name: "description", content: "Sign in to add a street food place or write reviews." },
-      { property: "og:title", content: "Sign in — 10MinitesStreetfood" },
+      { property: "og:title", content: "Sign in — 10MinutesStreetfood" },
       { property: "og:description", content: "Sign in to add a street food place or write reviews." },
     ],
   }),

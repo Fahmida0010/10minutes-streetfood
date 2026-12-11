@@ -9,9 +9,9 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/_authenticated/dashboard/")({
   head: () => ({
     meta: [
-      { title: "My places — 10MinitesStreetfood" },
+      { title: "My places — 10MinutesStreetfood" },
       { name: "description", content: "Manage your restaurant listing, menu, prices and deals." },
-      { property: "og:title", content: "My places — 10MinitesStreetfood" },
+      { property: "og:title", content: "My places — 10MinutesStreetfood" },
       { property: "og:description", content: "Manage your restaurant listing, menu, prices and deals." },
     ],
   }),

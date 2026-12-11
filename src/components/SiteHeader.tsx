@@ -21,7 +21,7 @@ export function SiteHeader() {
           <Link to="/" onClick={closeMenu} className="flex min-w-0 items-center gap-2">
             <img
               src={logoFoodCart}
-              alt="10MinitesStreetfood"
+              alt="10MinutesStreetfood"
               className="h-10 w-10 shrink-0 drop-shadow-sm sm:h-12 sm:w-12"
               width={48}
               height={48}

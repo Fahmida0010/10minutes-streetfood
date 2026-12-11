@@ -14,9 +14,9 @@ import { bnDigits, recordVisit, type VisitStats } from "@/lib/visitor";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "10MinitesStreetfood — Street food within a 10 minute walk" },
+      { title: "10MinutesStreetfood — Street food within a 10 minute walk" },
       { name: "description", content: "Map of street food, hotels and restaurants across Bangladesh — starting with Sylhet — with prices, opening hours and walking time." },
-      { property: "og:title", content: "10MinitesStreetfood — Street food within a 10 minute walk" },
+      { property: "og:title", content: "10MinutesStreetfood — Street food within a 10 minute walk" },
       { property: "og:description", content: "Find street food near you in Bangladesh with walking routes, prices and deals." },
     ],
   }),

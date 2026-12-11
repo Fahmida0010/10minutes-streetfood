@@ -15,9 +15,9 @@ import { Textarea } from "@/components/ui/textarea";
 export const Route = createFileRoute("/suggest")({
   head: () => ({
     meta: [
-      { title: "Add a street food place — 10MinitesStreetfood" },
+      { title: "Add a street food place — 10MinutesStreetfood" },
       { name: "description", content: "Add a street food stall, hotel or restaurant with its exact map location, prices and opening hours." },
-      { property: "og:title", content: "Add a street food place — 10MinitesStreetfood" },
+      { property: "og:title", content: "Add a street food place — 10MinutesStreetfood" },
       { property: "og:description", content: "Add a street food stall, hotel or restaurant with its exact map location, prices and opening hours." },
     ],
   }),

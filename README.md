@@ -4,7 +4,7 @@
 
 [![Live Website](https://img.shields.io/badge/Live-Website-brightgreen?style=for-the-badge)](https://10minites-streetfood.app)
 
-**10Minites Streetfood** is a location-based food discovery platform that helps people find nearby restaurants, street food stalls, and hidden food spots within a 10-minute walking distance.
+**10Minutes Streetfood** is a location-based food discovery platform that helps people find nearby restaurants, street food stalls, and hidden food spots within a 10-minute walking distance.
 
 Whether you're a local resident or a traveler exploring a new city, discover great food around you without wasting time searching.
 
@@ -151,7 +151,7 @@ These technologies help users understand how to reach nearby food destinations o
 
 ## 🗺️ Project Vision
 
-The vision behind 10Minites Streetfood is simple:
+The vision behind 10Minutes Streetfood is simple:
 
 **Great food should never be far away.**
 
@@ -173,5 +173,5 @@ The platform aims to make exploring local food easier for residents, visitors, a
 <p align="center">
   <strong>Made with ❤️ for food lovers and explorers.</strong>
   <br />
-  <a href="https://10minites-streetfood.app">Explore 10Minites Streetfood</a>
+  <a href="https://10minites-streetfood.app">Explore 10Minutes Streetfood</a>
 </p>

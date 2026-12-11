@@ -1,7 +1,7 @@
 export type Lang = "en" | "bn";
 
 const en = {
-  brand: "10MinitesStreetfood",
+  brand: "10MinutesStreetfood",
   visitors: "unique visitors",
   visits: "total website visits",
   heroTitle: "Hungry? Street food within a 10 minute walk.",
