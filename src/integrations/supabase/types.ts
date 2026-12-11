@@ -22,6 +22,7 @@ export type Database = {
           restaurant_id: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           ends_at?: string
@@ -55,6 +56,7 @@ export type Database = {
           price: number
           restaurant_id: string
         }
+        ComputedFields: never
         Insert: {
           available?: boolean
           created_at?: string
@@ -104,6 +106,7 @@ export type Database = {
           price_min: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string
           area?: string
@@ -160,6 +163,7 @@ export type Database = {
           user_id: string
           user_name: string
         }
+        ComputedFields: never
         Insert: {
           comment?: string | null
           created_at?: string
@@ -194,6 +198,7 @@ export type Database = {
           id: string
           visit_count: number
         }
+        ComputedFields: never
         Insert: {
           first_seen?: string
           id: string
