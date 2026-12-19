@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { z } from "zod";
 import { useApp } from "@/lib/app-context";
 import { useAuth } from "@/lib/use-auth";
-import { restaurantQuery, displayName } from "@/lib/data";
+import { restaurantQuery, restaurantPhoneQuery, displayName } from "@/lib/data";
 import { supabase } from "@/integrations/supabase/client";
 import {
   arrivalLabel,
@@ -49,6 +49,7 @@ function PlacePage() {
   const { user } = useAuth();
   const qc = useQueryClient();
   const { data, isLoading } = useQuery(restaurantQuery(id));
+  const { data: phone } = useQuery(restaurantPhoneQuery(id, user?.id ?? null, data?.restaurant?.owner_id ?? null));
   const [route, setRoute] = useState<LatLng[] | null>(null);
   const [routeInfo, setRouteInfo] = useState<{ m: number; sec: number; approx: boolean } | null>(null);
   const [routeVisible, setRouteVisible] = useState(true);
@@ -240,10 +241,10 @@ function PlacePage() {
                 <Footprints /> {routing ? t("routeLoading") : routeVisible && route ? t("hideRoute") : t("showRoute")}
               </Button>
             )}
-            {r.phone && (
+            {user && phone && (
               <Button asChild size="lg" variant="outline" className="rounded-full">
-                <a href={`tel:${r.phone}`}>
-                  <Phone /> {t("call")} {r.phone}
+                <a href={`tel:${phone}`}>
+                  <Phone /> {t("call")} {phone}
                 </a>
               </Button>
             )}

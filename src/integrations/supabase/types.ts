@@ -238,6 +238,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_own_restaurant_phone: {
+        Args: { p_restaurant_id: string }
+        Returns: string
+      }
       record_visit: { Args: { p_visitor_id: string }; Returns: number }
       record_visit_stats: {
         Args: { p_visitor_id: string }

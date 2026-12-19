@@ -7,7 +7,7 @@ import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/use-auth";
 import { SYLHET_CENTER, categoryImage } from "@/lib/geo";
-import type { Deal, MenuItem } from "@/lib/data";
+import { PUBLIC_RESTAURANT_COLUMNS, restaurantPhoneQuery, type Deal, type MenuItem } from "@/lib/data";
 import { FoodMap } from "@/components/FoodMap";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -67,25 +67,26 @@ function EditPlace() {
     enabled: !isNew,
     queryFn: async () => {
       const [r, m, d] = await Promise.all([
-        supabase.from("restaurants").select("*").eq("id", id).maybeSingle(),
+        supabase.from("restaurants").select(PUBLIC_RESTAURANT_COLUMNS).eq("id", id).maybeSingle(),
         supabase.from("menu_items").select("*").eq("restaurant_id", id).order("created_at"),
         supabase.from("deals").select("*").eq("restaurant_id", id).order("created_at"),
       ]);
       return { r: r.data, menu: m.data ?? [], deals: d.data ?? [] };
     },
   });
+  const { data: phone } = useQuery(restaurantPhoneQuery(id, user?.id ?? null, data?.r?.owner_id ?? null));
 
   useEffect(() => {
     if (data?.r) {
       const r = data.r;
       setF({
         name: r.name, name_bn: r.name_bn ?? "", category: r.category as Form["category"], description: r.description ?? "",
-        address: r.address, area: r.area, phone: r.phone ?? "", open_time: r.open_time.slice(0, 5),
+        address: r.address, area: r.area, phone: phone ?? "", open_time: r.open_time.slice(0, 5),
         close_time: r.close_time.slice(0, 5), price_min: r.price_min, price_max: r.price_max, halal: r.halal,
         available: r.available, lat: r.lat, lng: r.lng, image_url: r.image_url,
       });
     }
-  }, [data]);
+  }, [data, phone]);
 
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((p) => ({ ...p, [k]: v }));
 

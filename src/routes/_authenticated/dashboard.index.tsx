@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/use-auth";
 import { useRole } from "@/lib/use-role";
 import { useApp } from "@/lib/app-context";
-import { restaurantsQuery } from "@/lib/data";
+import { PUBLIC_RESTAURANT_COLUMNS, restaurantsQuery } from "@/lib/data";
 import { categoryImage } from "@/lib/geo";
 import { Button } from "@/components/ui/button";
 
@@ -60,7 +60,7 @@ function VendorPlaces() {
     queryKey: ["my-places", user?.id],
     enabled: !!user,
     queryFn: async () =>
-      (await supabase.from("restaurants").select("*").eq("owner_id", user!.id).order("created_at")).data ?? [],
+      (await supabase.from("restaurants").select(PUBLIC_RESTAURANT_COLUMNS).eq("owner_id", user!.id).order("created_at")).data ?? [],
   });
   return (
     <main className="py-6 sm:py-10">
