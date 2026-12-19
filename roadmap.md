@@ -1,5 +1,6 @@
 - [x] Replace the hero with the new roadside duck-meat scene and verify it on phone, tablet, and desktop.
 - [x] Add a secure admin role and role-specific dashboard navigation and page access.
 - [x] Add admin overview, all-listing moderation, and review moderation pages.
-- [ ] Connect demo login according to the user's selected option (waiting for the choice).
-- [ ] Verify the signed-in admin dashboard and its responsive layouts after demo login is available; public pages, access-rule tests, and signed-out redirects already pass.
+- [x] Add three one-click, sample-only demo dashboard entries without granting real account access.
+- [x] Verify all demo roles and actions on mobile, tablet and desktop, and confirm real admin pages still require sign-in.
+- [ ] Verify the real signed-in admin dashboard (requires a separately assigned real admin account; demo access does not grant admin permissions).

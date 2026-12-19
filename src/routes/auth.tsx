@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -14,6 +14,8 @@ export const Route = createFileRoute("/auth")({
       { name: "description", content: "Sign in to add a street food place or write reviews." },
       { property: "og:title", content: "Sign in — 10MinutesStreetfood" },
       { property: "og:description", content: "Sign in to add a street food place or write reviews." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AuthPage,
@@ -91,6 +93,19 @@ function AuthPage() {
       <button className="mt-4 text-sm text-primary underline" onClick={() => setMode(mode === "in" ? "up" : "in")}>
         {mode === "in" ? "New here? Create an account" : "Have an account? Sign in"}
       </button>
+      <section className="mt-8 rounded-2xl border bg-card p-4 shadow-card" aria-label="Demo login">
+        <h2 className="text-lg font-bold">Try a demo account</h2>
+        <p className="mt-2 text-sm text-muted-foreground">No password needed. Explore sample dashboards without signing in or changing real data. Demo changes reset when you leave or reload.</p>
+        <div className="mt-4 grid gap-2 sm:grid-cols-3">
+          {(["vendor", "customer", "admin"] as const).map((demoRole) => (
+            <Button key={demoRole} asChild variant="outline" className="rounded-xl px-2">
+              <Link to="/demo/$role" params={{ role: demoRole }} search={{}}>
+                {demoRole === "vendor" ? "Vendor demo" : demoRole === "customer" ? "Customer demo" : "Admin demo"}
+              </Link>
+            </Button>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }

@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as SuggestRouteImport } from './routes/suggest'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as DemoRoleRouteImport } from './routes/demo.$role'
 import { Route as PlaceIdRouteImport } from './routes/place.$id'
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard.index'
 import { Route as AuthenticatedDashboardIdRouteImport } from './routes/_authenticated/dashboard.$id'
@@ -44,6 +45,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const DemoRoleRoute = DemoRoleRouteImport.update({
+  id: '/demo/$role',
+  path: '/demo/$role',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const PlaceIdRoute = PlaceIdRouteImport.update({
   id: '/place/$id',
@@ -86,6 +92,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/suggest': typeof SuggestRoute
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
+  '/demo/$role': typeof DemoRoleRoute
   '/place/$id': typeof PlaceIdRoute
   '/dashboard/$id': typeof AuthenticatedDashboardIdRoute
   '/dashboard/reviews': typeof AuthenticatedDashboardReviewsRoute
@@ -97,6 +104,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/suggest': typeof SuggestRoute
+  '/demo/$role': typeof DemoRoleRoute
   '/place/$id': typeof PlaceIdRoute
   '/dashboard/$id': typeof AuthenticatedDashboardIdRoute
   '/dashboard/reviews': typeof AuthenticatedDashboardReviewsRoute
@@ -111,6 +119,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/suggest': typeof SuggestRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
+  '/demo/$role': typeof DemoRoleRoute
   '/place/$id': typeof PlaceIdRoute
   '/_authenticated/dashboard/$id': typeof AuthenticatedDashboardIdRoute
   '/_authenticated/dashboard/reviews': typeof AuthenticatedDashboardReviewsRoute
@@ -125,6 +134,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/suggest'
     | '/dashboard'
+    | '/demo/$role'
     | '/place/$id'
     | '/dashboard/$id'
     | '/dashboard/reviews'
@@ -136,6 +146,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/suggest'
+    | '/demo/$role'
     | '/place/$id'
     | '/dashboard/$id'
     | '/dashboard/reviews'
@@ -149,6 +160,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/suggest'
     | '/_authenticated/dashboard'
+    | '/demo/$role'
     | '/place/$id'
     | '/_authenticated/dashboard/$id'
     | '/_authenticated/dashboard/reviews'
@@ -162,6 +174,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   SuggestRoute: typeof SuggestRoute
+  DemoRoleRoute: typeof DemoRoleRoute
   PlaceIdRoute: typeof PlaceIdRoute
 }
 
@@ -201,6 +214,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/dashboard'
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/demo/$role': {
+      id: '/demo/$role'
+      path: '/demo/$role'
+      fullPath: '/demo/$role'
+      preLoaderRoute: typeof DemoRoleRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/place/$id': {
       id: '/place/$id'
@@ -287,6 +307,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   SuggestRoute: SuggestRoute,
+  DemoRoleRoute: DemoRoleRoute,
   PlaceIdRoute: PlaceIdRoute,
 }
 export const routeTree = rootRouteImport
