@@ -8,6 +8,7 @@ import { useApp } from "@/lib/app-context";
 import { PUBLIC_RESTAURANT_COLUMNS, restaurantsQuery } from "@/lib/data";
 import { categoryImage } from "@/lib/geo";
 import { Button } from "@/components/ui/button";
+import { AdminOverview } from "@/components/dashboard/AdminOverview";
 
 export const Route = createFileRoute("/_authenticated/dashboard/")({
   head: () => ({
@@ -23,6 +24,7 @@ export const Route = createFileRoute("/_authenticated/dashboard/")({
 
 function Dashboard() {
   const { role } = useRole();
+  if (role === "admin") return <AdminOverview />;
   return role === "customer" ? <SavedPlaces /> : <VendorPlaces />;
 }
 

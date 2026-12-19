@@ -242,6 +242,13 @@ export type Database = {
         Args: { p_restaurant_id: string }
         Returns: string
       }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
       record_visit: { Args: { p_visitor_id: string }; Returns: number }
       record_visit_stats: {
         Args: { p_visitor_id: string }
@@ -252,7 +259,7 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "vendor" | "customer"
+      app_role: "vendor" | "customer" | "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -380,7 +387,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["vendor", "customer"],
+      app_role: ["vendor", "customer", "admin"],
     },
   },
 } as const

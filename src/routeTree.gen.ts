@@ -18,6 +18,8 @@ import { Route as PlaceIdRouteImport } from './routes/place.$id'
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard.index'
 import { Route as AuthenticatedDashboardIdRouteImport } from './routes/_authenticated/dashboard.$id'
 import { Route as AuthenticatedDashboardReviewsRouteImport } from './routes/_authenticated/dashboard.reviews'
+import { Route as AuthenticatedDashboardAdminPlacesRouteImport } from './routes/_authenticated/dashboard.admin.places'
+import { Route as AuthenticatedDashboardAdminReviewsRouteImport } from './routes/_authenticated/dashboard.admin.reviews'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -66,6 +68,18 @@ const AuthenticatedDashboardReviewsRoute =
     path: '/reviews',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
+const AuthenticatedDashboardAdminPlacesRoute =
+  AuthenticatedDashboardAdminPlacesRouteImport.update({
+    id: '/admin/places',
+    path: '/admin/places',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardAdminReviewsRoute =
+  AuthenticatedDashboardAdminReviewsRouteImport.update({
+    id: '/admin/reviews',
+    path: '/admin/reviews',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -76,6 +90,8 @@ export interface FileRoutesByFullPath {
   '/dashboard/$id': typeof AuthenticatedDashboardIdRoute
   '/dashboard/reviews': typeof AuthenticatedDashboardReviewsRoute
   '/dashboard/': typeof AuthenticatedDashboardIndexRoute
+  '/dashboard/admin/places': typeof AuthenticatedDashboardAdminPlacesRoute
+  '/dashboard/admin/reviews': typeof AuthenticatedDashboardAdminReviewsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -85,6 +101,8 @@ export interface FileRoutesByTo {
   '/dashboard/$id': typeof AuthenticatedDashboardIdRoute
   '/dashboard/reviews': typeof AuthenticatedDashboardReviewsRoute
   '/dashboard': typeof AuthenticatedDashboardIndexRoute
+  '/dashboard/admin/places': typeof AuthenticatedDashboardAdminPlacesRoute
+  '/dashboard/admin/reviews': typeof AuthenticatedDashboardAdminReviewsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -97,6 +115,8 @@ export interface FileRoutesById {
   '/_authenticated/dashboard/$id': typeof AuthenticatedDashboardIdRoute
   '/_authenticated/dashboard/reviews': typeof AuthenticatedDashboardReviewsRoute
   '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
+  '/_authenticated/dashboard/admin/places': typeof AuthenticatedDashboardAdminPlacesRoute
+  '/_authenticated/dashboard/admin/reviews': typeof AuthenticatedDashboardAdminReviewsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -109,6 +129,8 @@ export interface FileRouteTypes {
     | '/dashboard/$id'
     | '/dashboard/reviews'
     | '/dashboard/'
+    | '/dashboard/admin/places'
+    | '/dashboard/admin/reviews'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -118,6 +140,8 @@ export interface FileRouteTypes {
     | '/dashboard/$id'
     | '/dashboard/reviews'
     | '/dashboard'
+    | '/dashboard/admin/places'
+    | '/dashboard/admin/reviews'
   id:
     | '__root__'
     | '/'
@@ -129,6 +153,8 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard/$id'
     | '/_authenticated/dashboard/reviews'
     | '/_authenticated/dashboard/'
+    | '/_authenticated/dashboard/admin/places'
+    | '/_authenticated/dashboard/admin/reviews'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -204,6 +230,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardReviewsRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
+    '/_authenticated/dashboard/admin/places': {
+      id: '/_authenticated/dashboard/admin/places'
+      path: '/admin/places'
+      fullPath: '/dashboard/admin/places'
+      preLoaderRoute: typeof AuthenticatedDashboardAdminPlacesRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/admin/reviews': {
+      id: '/_authenticated/dashboard/admin/reviews'
+      path: '/admin/reviews'
+      fullPath: '/dashboard/admin/reviews'
+      preLoaderRoute: typeof AuthenticatedDashboardAdminReviewsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
   }
 }
 
@@ -211,6 +251,8 @@ interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardIdRoute: typeof AuthenticatedDashboardIdRoute
   AuthenticatedDashboardReviewsRoute: typeof AuthenticatedDashboardReviewsRoute
   AuthenticatedDashboardIndexRoute: typeof AuthenticatedDashboardIndexRoute
+  AuthenticatedDashboardAdminPlacesRoute: typeof AuthenticatedDashboardAdminPlacesRoute
+  AuthenticatedDashboardAdminReviewsRoute: typeof AuthenticatedDashboardAdminReviewsRoute
 }
 
 const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
@@ -218,6 +260,10 @@ const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
     AuthenticatedDashboardIdRoute: AuthenticatedDashboardIdRoute,
     AuthenticatedDashboardReviewsRoute: AuthenticatedDashboardReviewsRoute,
     AuthenticatedDashboardIndexRoute: AuthenticatedDashboardIndexRoute,
+    AuthenticatedDashboardAdminPlacesRoute:
+      AuthenticatedDashboardAdminPlacesRoute,
+    AuthenticatedDashboardAdminReviewsRoute:
+      AuthenticatedDashboardAdminReviewsRoute,
   }
 
 const AuthenticatedDashboardRouteWithChildren =

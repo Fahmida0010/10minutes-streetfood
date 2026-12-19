@@ -1,6 +1,5 @@
-- [x] Make public and account page layouts adapt to phone, tablet, laptop, and desktop widths.
-- [x] Check home, add-place, and sign-in pages at phone, tablet, and desktop sizes; no horizontal overflow or page errors.
-- [x] Replace the hero with a new street-food scene and remove Sylhet wording from the hero.
-- [x] Show actual total website visits beside unique visitors and verify both counters.- [x] Auto-detect live location, show 10-minute-walk places, let users change location on the map.
-- [x] Vendor/customer dashboards shown by account type after sign-in.
-- [x] Dark/light mode across the site.
+- [x] Replace the hero with the new roadside duck-meat scene and verify it on phone, tablet, and desktop.
+- [x] Add a secure admin role and role-specific dashboard navigation and page access.
+- [x] Add admin overview, all-listing moderation, and review moderation pages.
+- [ ] Connect demo login according to the user's selected option (waiting for the choice).
+- [ ] Verify the signed-in admin dashboard and its responsive layouts after demo login is available; public pages, access-rule tests, and signed-out redirects already pass.

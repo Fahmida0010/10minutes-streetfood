@@ -2,7 +2,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/use-auth";
 
-export type AppRole = "vendor" | "customer";
+export type AppRole = "vendor" | "customer" | "admin";
+export type SelfServiceRole = Exclude<AppRole, "admin">;
 
 /** The signed-in user's account type (vendor or customer); null until they choose one. */
 export function useRole() {
@@ -23,7 +24,7 @@ export function useRole() {
       return null;
     },
   });
-  const chooseRole = async (role: AppRole) => {
+  const chooseRole = async (role: SelfServiceRole) => {
     if (!user) return;
     const { error } = await supabase.from("user_roles").insert({ user_id: user.id, role });
     if (error) throw error;
